@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" width="480" height="120" role="img" aria-label="Stock PRO wordmark">
+  <rect width="480" height="120" rx="14" fill="#E1E3E8"/>
+  <g fill="#112B4A">
+    <circle cx="74" cy="76" r="18"/>
+    <rect x="96" y="58" width="16" height="36" rx="8"/>
+    <rect x="118" y="58" width="16" height="36" rx="8"/>
+    <circle cx="160" cy="76" r="18"/>
+    <rect x="182" y="58" width="16" height="36" rx="8"/>
+  </g>
+  <g>
+    <circle cx="252" cy="76" r="38" fill="none" stroke="#112B4A" stroke-width="14"/>
+    <rect x="248" y="48" width="60" height="12" rx="6" fill="#112B4A"/>
+    <rect x="248" y="67" width="52" height="12" rx="6" fill="#112B4A"/>
+    <rect x="248" y="86" width="60" height="12" rx="6" fill="#112B4A"/>
+  </g>
+  <text x="330" y="84" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="42" font-weight="800" fill="#112B4A" letter-spacing="1">PRO</text>
+</svg>

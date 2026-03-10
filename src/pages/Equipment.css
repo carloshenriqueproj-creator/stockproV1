@@ -1,0 +1,572 @@
+/* Equipment.css */
+.equipment-page h1 {
+  margin-bottom: 6px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 16px;
+}
+
+.form-container {
+  background: var(--white);
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+}
+
+.form-container h3 {
+  margin-bottom: 20px;
+}
+
+.equipment-header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.equipment-controls {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 200px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.search-box {
+  position: relative;
+}
+
+.clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 6px;
+  color: var(--text-light);
+}
+
+.clear-btn:hover {
+  color: var(--text-dark);
+}
+
+.filter-select {
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--white);
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.equipment-controls .btn-secondary {
+  padding: 8px 12px;
+}
+
+.result-count {
+  color: var(--text-light);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.equipment-table-container {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.edit-form-container {
+  background: #f0f4ff;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border-left: 4px solid var(--primary-color);
+}
+
+.edit-form-container h3 {
+  margin-top: 0;
+}
+
+.equipment-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.equipment-table thead {
+  background: var(--light-bg);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.equipment-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.equipment-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.equipment-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.equipment-table tbody tr.low-stock {
+  background-color: #fff5f5;
+}
+
+.equipment-table .code {
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+  color: var(--primary-color);
+}
+
+.equipment-table .name {
+  font-weight: 500;
+}
+
+.equipment-table .category {
+  color: var(--text-light);
+}
+
+.equipment-table .qty {
+  text-align: right;
+  font-weight: 600;
+}
+
+.equipment-table .qty .alert {
+  color: var(--danger-color);
+  font-weight: 700;
+}
+
+.equipment-table .minimum {
+  text-align: center;
+  color: var(--text-light);
+}
+
+.equipment-table .price,
+.equipment-table .total {
+  text-align: right;
+  font-family: 'Courier New', monospace;
+}
+
+.equipment-table .actions {
+  text-align: center;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.btn-move {
+  background: var(--light-bg);
+  border-color: var(--border-color);
+}
+
+.btn-move:hover {
+  background: var(--border-color);
+}
+
+.eq-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--light-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.eq-modal-content {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  width: 90%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.eq-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.eq-modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.eq-modal-equipment {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 24px 4px;
+}
+
+.eq-modal-equipment span {
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.equipment-history {
+  margin-top: 24px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.history-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.history-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.equipment-history-table-wrap {
+  overflow-x: auto;
+}
+
+.equipment-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.equipment-history-table thead {
+  background: var(--light-bg);
+}
+
+.equipment-history-table th,
+.equipment-history-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.equipment-history-table th {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: var(--text-dark);
+}
+
+.equipment-history-table tbody tr:hover {
+  background: var(--light-bg);
+}
+
+.history-date {
+  font-family: 'Courier New', monospace;
+  color: var(--text-light);
+}
+
+.history-qty {
+  font-weight: 700;
+  text-align: right;
+}
+
+.history-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.history-badge.retirada {
+  background: var(--light-bg);
+  border: 1px solid var(--border-color);
+  color: var(--danger-color);
+}
+
+.history-badge.devolucao {
+  background: var(--light-bg);
+  border: 1px solid var(--border-color);
+  color: var(--success-color);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-light);
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.empty-state p {
+  font-size: 16px;
+  margin: 0;
+}
+
+.equipment-inventory {
+  margin-top: 20px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.equipment-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.equipment-kpi-card {
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--light-bg);
+}
+
+.equipment-kpi-card span {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.equipment-kpi-card strong {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.equipment-kpi-card.status-disponivel strong { color: var(--success-color); }
+.equipment-kpi-card.status-uso strong { color: #d97706; }
+.equipment-kpi-card.status-manutencao strong { color: #2563eb; }
+.equipment-kpi-card.status-baixado strong { color: var(--danger-color); }
+
+.equipment-inventory-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--border-color);
+}
+
+.equipment-inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.equipment-inventory-table thead {
+  background: var(--light-bg);
+}
+
+.equipment-inventory-table th,
+.equipment-inventory-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.equipment-inventory-table th {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: var(--text-dark);
+}
+
+.equipment-inventory-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.inventory-description {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 220px;
+}
+
+.inventory-description strong {
+  color: var(--text-dark);
+}
+
+.inventory-description span {
+  color: var(--text-light);
+  white-space: normal;
+}
+
+.inventory-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.inventory-status-badge.status-disponivel {
+  color: var(--success-color);
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.inventory-status-badge.status-em-uso {
+  color: #92400e;
+  border-color: #fcd34d;
+  background: #fffbeb;
+}
+
+.inventory-status-badge.status-em-manutencao {
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+.inventory-status-badge.status-baixado {
+  color: var(--danger-color);
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.inventory-empty {
+  text-align: center;
+  color: var(--text-light);
+  padding: 18px !important;
+}
+
+.inventory-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inventory-action-btn {
+  padding: 6px 8px;
+  min-width: 84px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+@media print {
+  .equipment-controls,
+  .equipment-table .actions {
+    display: none;
+  }
+
+  .equipment-table {
+    page-break-inside: avoid;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-header button {
+    width: 100%;
+  }
+
+  .equipment-header-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .equipment-header-actions .btn-primary,
+  .equipment-header-actions .btn-secondary {
+    width: 100%;
+  }
+
+  .equipment-controls {
+    flex-direction: column;
+  }
+
+  .equipment-kpi-grid {
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+  }
+
+  .search-box {
+    min-width: 100%;
+  }
+
+  .filter-select {
+    min-width: 100%;
+  }
+
+  .inventory-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .inventory-action-btn {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  .equipment-table {
+    font-size: 12px;
+  }
+
+  .equipment-table th,
+  .equipment-table td {
+    padding: 8px;
+  }
+
+  .equipment-table th:nth-child(n+5) {
+    display: none;
+  }
+
+  .equipment-table td:nth-child(n+5) {
+    display: none;
+  }
+
+  .equipment-history-table {
+    font-size: 12px;
+  }
+
+  .equipment-history-table th,
+  .equipment-history-table td {
+    padding: 8px;
+  }
+}

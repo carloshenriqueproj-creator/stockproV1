@@ -1,0 +1,180 @@
+════════════════════════════════════════════════════════════════════════
+                    🔧 TELA BRANCA - SOLUÇÕES RÁPIDAS
+                          EstoquePro v2.0 - 2026
+════════════════════════════════════════════════════════════════════════
+
+🚨 PROBLEMA: Sistema abre com tela branca
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CAUSA MAIS COMUM:
+▸ Dados corrompidos no LocalStorage após atualizações
+▸ Cache do navegador desatualizado
+▸ Incompatibilidade de versão dos dados salvos
+
+
+✅ SOLUÇÕES (em ordem de preferência):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+╔═══════════════════════════════════════════════════════════════════╗
+║ SOLUÇÃO 1: Usar a Página de Limpeza (RECOMENDADO)                ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+1. Acesse: http://localhost:3000/limpar-cache.html
+2. Clique em "Limpar Cache (Recomendado)"
+3. Aguarde redirecionamento automático
+4. Sistema deve abrir normalmente
+
+✓ Esta é a forma mais segura e rápida
+
+
+╔═══════════════════════════════════════════════════════════════════╗
+║ SOLUÇÃO 2: Limpar Cache Manualmente no Navegador                 ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+CHROME / EDGE:
+1. Pressione: Ctrl + Shift + Del
+2. Selecione: "Imagens e arquivos em cache"
+3. Selecione: "Cookies e outros dados do site"
+4. Período: "Última hora"
+5. Clique: "Limpar dados"
+6. Recarregue: F5 ou Ctrl + F5
+
+FIREFOX:
+1. Pressione: Ctrl + Shift + Del
+2. Selecione: "Cache"
+3. Selecione: "Cookies"
+4. Período: "Última hora"
+5. Clique: "Limpar agora"
+6. Recarregue: F5 ou Ctrl + F5
+
+
+╔═══════════════════════════════════════════════════════════════════╗
+║ SOLUÇÃO 3: DevTools Console (Para Desenvolvedores)               ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+1. Pressione F12 (abrir DevTools)
+2. Vá para aba "Console"
+3. Digite e execute:
+   
+   localStorage.clear()
+   sessionStorage.clear()
+   location.reload()
+
+4. Pressione Enter após cada comando
+
+
+╔═══════════════════════════════════════════════════════════════════╗
+║ SOLUÇÃO 4: Modo Anônimo/Privado                                   ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+1. Abra janela anônima/privada:
+   • Chrome/Edge: Ctrl + Shift + N
+   • Firefox: Ctrl + Shift + P
+   
+2. Acesse: http://localhost:3000
+3. Se funcionar, o problema é cache/localStorage
+4. Volte ao navegador normal e use Solução 1 ou 2
+
+
+╔═══════════════════════════════════════════════════════════════════╗
+║ SOLUÇÃO 5: Forçar Recarregamento                                  ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+1. Com a página aberta, pressione:
+   • Windows/Linux: Ctrl + Shift + R
+   • Mac: Cmd + Shift + R
+   
+2. Ou clique com botão direito no ícone de recarregar → "Esvaziar cache e atualizar"
+
+
+╔═══════════════════════════════════════════════════════════════════╗
+║ SOLUÇÃO 6: Verificar Erros JavaScript                             ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+1. Pressione F12
+2. Vá para aba "Console"
+3. Procure por mensagens em vermelho (erros)
+4. Se houver erros, anote e relate
+
+Erros comuns:
+▸ "Cannot read property..." → LocalStorage corrompido
+▸ "Failed to fetch" → Servidor não está rodando
+▸ "Unexpected token" → Erro de sintaxe (raro)
+
+
+🔍 DIAGNÓSTICO ADICIONAL:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SE APÓS TODAS AS SOLUÇÕES AINDA ESTIVER BRANCO:
+
+1. VERIFICAR SE SERVIDOR ESTÁ RODANDO:
+   ✓ Terminal deve mostrar: "VITE v7.3.1 ready"
+   ✓ URL: http://localhost:3000/
+   
+   Se não estiver rodando:
+   • Abra terminal na pasta do projeto
+   • Execute: npm run dev
+   • Aguarde mensagem "ready"
+
+2. VERIFICAR NAVEGADOR:
+   ✓ Use Chrome, Edge ou Firefox atualizados
+   ✗ Evite Internet Explorer
+   ✗ Evite navegadores muito antigos
+
+3. VERIFICAR FIREWALL/ANTIVÍRUS:
+   ✓ Pode estar bloqueando localhost:3000
+   ✓ Adicione exceção se necessário
+
+4. VERIFICAR PORTA 3000:
+   ✓ Outra aplicação pode estar usando porta 3000
+   ✓ Feche outros servidores de desenvolvimento
+
+
+⚡ ATALHOS ÚTEIS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+F5              → Recarregar página
+Ctrl + F5       → Recarregar forçando cache
+Ctrl + Shift + R → Recarregar limpando cache
+F12             → Abrir DevTools
+Ctrl + Shift + Del → Limpar dados do navegador
+Ctrl + Shift + N → Janela anônima
+
+
+📞 SUPORTE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Se nenhuma solução funcionar:
+
+1. Verifique se há mensagens de erro no terminal
+2. Anote exatamente o que aparece no Console (F12)
+3. Tire screenshot do erro
+4. Relate o problema com detalhes
+
+
+═══════════════════════════════════════════════════════════════════════
+
+APÓS RESOLVER:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Faça login novamente
+✓ Sistema deve carregar normalmente
+✓ Dados podem ter sido perdidos (faça backup regular!)
+
+
+⚠️ PREVENÇÃO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Para evitar tela branca no futuro:
+
+✓ Não feche o navegador durante importações
+✓ Aguarde salvamentos automáticos concluírem
+✓ Mantenha navegador atualizado
+✓ Evite usar modo desenvolvedor desnecessariamente
+✓ Faça backup dos dados periodicamente (exportar)
+
+
+════════════════════════════════════════════════════════════════════════
+
+                    EstoquePro v2.0 - 2026
+              Sistema de Gestão de Estoque

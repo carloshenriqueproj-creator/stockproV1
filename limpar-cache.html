@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limpar Cache - EstoquePro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 600px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .alert {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .success {
+            background: #d4edda;
+            border: 1px solid #28a745;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .info-box h3 {
+            color: #2196F3;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .info-box ul {
+            margin-left: 20px;
+            color: #555;
+        }
+        
+        .info-box li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Resolver Tela Branca</h1>
+        
+        <div class="alert">
+            ⚠️ Se o sistema está mostrando uma tela branca, geralmente é problema de cache do navegador ou dados corrompidos no LocalStorage.
+        </div>
+        
+        <div class="info-box">
+            <h3>📋 Soluções Rápidas:</h3>
+            <ul>
+                <li><strong>Opção 1:</strong> Limpar cache do sistema (recomendado)</li>
+                <li><strong>Opção 2:</strong> Limpar cache do navegador manualmente</li>
+                <li><strong>Opção 3:</strong> Resetar completamente o sistema</li>
+            </ul>
+        </div>
+        
+        <div id="success" class="success">
+            ✅ Cache limpo com sucesso! Redirecionando para o sistema...
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <button onclick="clearCache()">🧹 Limpar Cache (Recomendado)</button>
+            <button class="btn-secondary" onclick="clearAll()">🔄 Resetar Sistema Completo</button>
+            <button class="btn-danger" onclick="forceReload()">⚡ Forçar Recarregamento</button>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <a href="/" style="text-decoration: none;">
+                <button class="btn-secondary">🏠 Voltar para o Sistema</button>
+            </a>
+        </div>
+        
+        <div class="info-box" style="margin-top: 30px;">
+            <h3>💡 Dicas:</h3>
+            <ul>
+                <li>Se persistir, use Ctrl+Shift+Del para limpar cache do navegador</li>
+                <li>Verifique se há erros no Console (F12)</li>
+                <li>Tente abrir em aba anônima/privada</li>
+                <li>Use navegadores atualizados (Chrome, Edge, Firefox)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function clearCache() {
+            try {
+                // Limpar localStorage específico do sistema
+                localStorage.removeItem('estoque_data');
+                localStorage.removeItem('auth_user');
+                localStorage.removeItem('selected_modules');
+                
+                // Limpar sessionStorage
+                sessionStorage.clear();
+                
+                // Mostrar mensagem de sucesso
+                document.getElementById('success').style.display = 'block';
+                
+                // Redirecionar após 2 segundos
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 2000);
+            } catch (error) {
+                alert('Erro ao limpar cache: ' + error.message);
+            }
+        }
+        
+        function clearAll() {
+            if (confirm('⚠️ Isso vai apagar TODOS os dados do sistema. Tem certeza?')) {
+                try {
+                    // Limpar todo o localStorage
+                    localStorage.clear();
+                    sessionStorage.clear();
+                    
+                    // Limpar cookies
+                    document.cookie.split(";").forEach(function(c) { 
+                        document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+                    });
+                    
+                    document.getElementById('success').style.display = 'block';
+                    
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 2000);
+                } catch (error) {
+                    alert('Erro ao resetar: ' + error.message);
+                }
+            }
+        }
+        
+        function forceReload() {
+            // Forçar recarregamento sem cache
+            window.location.reload(true);
+            
+            // Fallback para navegadores modernos
+            setTimeout(() => {
+                window.location.href = window.location.href + '?nocache=' + Date.now();
+            }, 100);
+        }
+    </script>
+</body>
+</html>

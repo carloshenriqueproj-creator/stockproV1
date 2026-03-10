@@ -1,0 +1,69 @@
+{
+  "name": "stock-pro",
+  "private": true,
+  "version": "1.1.0",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:almoxarifado": "cross-env VITE_BUILD_MODULES=almoxarifado vite build",
+    "preview": "vite preview",
+    "start": "vite",
+    "desktop:pack": "npm run build && electron-builder --win --x64",
+    "desktop:pack:almoxarifado": "npm run build:almoxarifado && electron-builder --win --x64 -c.productName=EstoquePRO-Almoxarifado",
+    "desktop:dir": "npm run build && electron-builder --win --x64 --dir"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.3",
+    "jspdf": "^4.1.0",
+    "jspdf-autotable": "^5.0.7",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "recharts": "^3.7.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "cross-env": "^7.0.3",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "vite": "^7.3.1"
+  },
+  "build": {
+    "appId": "com.stockpro.app",
+    "productName": "Stock PRO",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "StockPRO-Setup-${version}-${arch}.${ext}",
+      "publisherName": "EstoquePRO Software"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Stock PRO"
+    },
+    "publish": {
+      "provider": "generic",
+      "url": "https://updates.seu-dominio.com/stockpro"
+    }
+  }
+}

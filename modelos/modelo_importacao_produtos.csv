@@ -1,0 +1,41 @@
+nome,codigo,categoria,quantidade,minimo,preco,descricao,unidade
+Cimento CP-II 50kg,CIM-001,Materiais de Construção,120,30,42.90,Saco de cimento Portland composto 50kg,un
+Areia Média,ARE-002,Agregados,35,10,145.00,Areia média lavada para alvenaria,m3
+Brita 1,BRI-003,Agregados,28,8,125.00,Brita graduada tipo 1,m3
+Tubo PVC 50mm 6m,TUB-004,Hidráulica,80,20,28.50,Tubo soldável para água fria PN 15,un
+Tubo PVC 100mm 6m,TUB-005,Hidráulica,45,15,65.00,Tubo soldável para esgoto,un
+Válvula de Esfera 1/2",VAL-006,Hidráulica,45,12,19.90,Válvula metálica de esfera registro 1/2",un
+Válvula de Esfera 3/4",VAL-007,Hidráulica,30,10,28.50,Válvula metálica de esfera registro 3/4",un
+Joelho PVC 90° 50mm,CON-008,Hidráulica,150,40,3.25,"Conexão joelho 90 graus, 50mm",un
+Tê PVC 50mm,CON-009,Hidráulica,100,30,4.80,"Conexão Tê, 50mm",un
+Cap PVC 50mm,CON-010,Hidráulica,80,25,2.10,"Conexão cap de fechamento, 50mm",un
+Cabo Elétrico 2.5mm²,CAB-011,Elétrica,500,100,3.85,Cabo de cobre flexível 2.5mm² - metro,m
+Cabo Elétrico 4.0mm²,CAB-012,Elétrica,350,80,5.90,Cabo de cobre flexível 4.0mm² - metro,m
+Disjuntor 20A Bipolar,DIS-013,Elétrica,25,8,45.00,Disjuntor termomagnético 20A 2 polos,un
+Disjuntor 32A Bipolar,DIS-014,Elétrica,20,8,52.00,Disjuntor termomagnético 32A 2 polos,un
+Tomada 2P+T 10A,TOM-015,Elétrica,60,20,12.50,Tomada padrão brasileira com terra,un
+Interruptor Simples,INT-016,Elétrica,70,20,8.90,Interruptor simples de embutir,un
+Tinta Látex Branco 18L,TIN-017,Tintas e Vernizes,40,10,185.00,Tinta látex acrílica premium branco neve,un
+Tinta Acrílico Cinza 18L,TIN-018,Tintas e Vernizes,25,8,195.00,Tinta acrílica fosco cinza claro,un
+Verniz Maritimo 3.6L,VER-019,Tintas e Vernizes,15,5,125.00,Verniz náutico transparente brilhante,un
+Rolo Lã 23cm,ROL-020,Ferramentas,50,15,18.50,Rolo de pintura lã carneiro 23cm,un
+Pincel 2",PIN-021,Ferramentas,45,15,12.00,Pincel cerdas sintéticas 2 polegadas,un
+Broxa 4",BRO-022,Ferramentas,30,10,22.00,Broxa para pintura 4 polegadas,un
+Luva de Segurança,LUV-023,EPI,200,50,6.75,Luva de proteção revestida em nitrílica,par
+Capacete Branco,CAP-024,EPI,50,15,28.00,Capacete de segurança aba frontal classe B,un
+Óculos de Proteção,OCU-025,EPI,80,25,15.50,Óculos de segurança incolor anti-embaçante,un
+Protetor Auricular,PRO-026,EPI,100,30,8.90,Protetor auricular tipo plug,par
+Bota de Segurança 42,BOT-027,EPI,15,5,98.00,Bota de segurança com biqueira de aço tam 42,par
+Arame Recozido #18,ARA-028,Ferragens,50,15,22.50,Arame recozido nº 18 - rolo 1kg,kg
+Prego 18x30,PRE-029,Ferragens,100,30,12.80,Prego 18x30 polido - caixa 1kg,kg
+Parafuso Sextavado M8,PAR-030,Ferragens,250,60,0.85,Parafuso sextavado M8 x 50mm zincado,un
+Disco de Corte 4.1/2",DIS-031,Ferramentas,60,20,4.50,Disco de corte para metal 115mm,un
+Disco de Desbaste 4.1/2",DIS-032,Ferramentas,45,15,6.20,Disco de desbaste para metal 115mm,un
+Broca SDS Plus 6mm,BRO-033,Ferramentas,30,10,18.50,Broca vídea SDS Plus 6mm para concreto,un
+Broca SDS Plus 8mm,BRO-034,Ferramentas,28,10,22.00,Broca vídea SDS Plus 8mm para concreto,un
+Lixa Massa 80,LIX-035,Acabamento,100,30,1.85,Lixa para massa corrida grão 80,un
+Lixa Madeira 120,LIX-036,Acabamento,80,25,1.95,Lixa para madeira grão 120,un
+Massa Corrida 25kg,MAS-037,Acabamento,35,10,78.00,Massa corrida acrílica para interior 25kg,saco
+Gesso em Pó 40kg,GES-038,Acabamento,40,12,32.00,Gesso agrícola em pó 40kg,saco
+Fita Crepe 18mm,FIT-039,Acabamento,80,25,5.50,Fita crepe 18mm x 50m,un
+Fita Isolante Preta,FIT-040,Elétrica,120,35,3.80,Fita isolante PVC 19mm x 20m preta,un

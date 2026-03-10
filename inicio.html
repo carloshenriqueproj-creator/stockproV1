@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstoquePro - Servidor Local</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            padding: 40px;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .status {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .status p {
+            margin: 5px 0;
+        }
+        
+        .status strong {
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .quick-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .link-card {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #667eea;
+            border-left: 4px solid #667eea;
+            transition: all 0.2s;
+            display: block;
+        }
+        
+        .link-card:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .link-card strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .link-card small {
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .link-card:hover small {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .feature {
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .feature-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .feature-name {
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .code-block {
+            background: #f4f4f4;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin: 10px 0;
+            color: #333;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            margin-top: 30px;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .alert {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">📦</div>
+            <h1>EstoquePro</h1>
+            <p class="subtitle">Sistema de Controle de Estoque</p>
+        </div>
+        
+        <div class="status">
+            <strong>✅ Servidor Local Funcionando</strong>
+            <p>A cópia do site está sendo servida localmente com sucesso!</p>
+            <p><small>Conectado em: <code>http://localhost:8000</code></small></p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>🎯 O que você pode fazer agora</h2>
+                
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">👁️</div>
+                        <div class="feature-name">Visualizar</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🔍</div>
+                        <div class="feature-name">Explorar</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✏️</div>
+                        <div class="feature-name">Modificar</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-name">Estudar</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📱 Acessar a Aplicação</h2>
+                <a href="index.html" class="btn">Abrir EstoquePro</a>
+                <p style="margin-top: 15px; color: #999; font-size: 13px;">
+                    ⚠️ Funcionalidades que precisam de backend não funcionarão
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>📚 Documentação</h2>
+                <div class="quick-links">
+                    <a href="viewer.html" class="link-card">
+                        <strong>ℹ️ Visualizador</strong>
+                        <small>Info estruturada</small>
+                    </a>
+                    <a href="README.md" class="link-card" download>
+                        <strong>📖 README</strong>
+                        <small>Visão geral</small>
+                    </a>
+                    <a href="GUIA_USO.md" class="link-card" download>
+                        <strong>🎓 Guia Use</strong>
+                        <small>Instruções completas</small>
+                    </a>
+                    <a href="ANALISE_TECNICA.md" class="link-card" download>
+                        <strong>🔧 Análise Técnica</strong>
+                        <small>Detalhes técnicos</small>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🚀 Arquivos Disponíveis</h2>
+                <p>Todos os arquivos podem ser acessados via browser:</p>
+                
+                <div class="code-block">
+index.html              Aplicação React
+├── assets/
+│   ├── app.js          Código JavaScript (962.86 KB)
+│   └── app.css         Estilos CSS (67.78 KB)
+├── manifest.json       Config PWA
+└── Documentação...
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>💾 O que está Incluído</h2>
+                <ul style="margin-left: 20px; color: #666; line-height: 1.8;">
+                    <li>✅ Código HTML completo</li>
+                    <li>✅ JavaScript React minificado</li>
+                    <li>✅ Estilos CSS</li>
+                    <li>✅ Documentação completa</li>
+                    <li>✅ Scripts de inicialização</li>
+                    <li>✅ Guia de uso detalhado</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🔗 Links Úteis</h2>
+                <ul style="margin-left: 20px; color: #666;">
+                    <li><a href="https://acoustic-estoque-pro-app.base44.app" target="_blank" style="color: #667eea;">Site Original</a></li>
+                    <li><a href="https://app.base44.com" target="_blank" style="color: #667eea;">Plataforma Base44</a></li>
+                    <li>App ID: <code>698dbbe5b40a6720e0249409</code></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>EstoquePro - Cópia de Código do Site | Fevereiro 14, 2026</p>
+            <p><small>Para mais informações, consulte os arquivos de documentação no servidor</small></p>
+        </div>
+    </div>
+</body>
+</html>

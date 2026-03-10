@@ -1,0 +1,482 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                     GUIA COMPLETO - SISTEMA REMOTO                           ║
+║                  Stock PRO - Gerenciamento Remoto v1.1                       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📦 ÍNDICE
+═══════════════════════════════════════════════════════════════════════════════
+1. Configuração do Servidor
+2. Build do Executável
+3. Instalação nos Clientes
+4. Gerenciamento Remoto
+5. Atualizações Automáticas
+6. Monitoramento e Logs
+7. Comandos Remotos
+8. Troubleshooting
+
+═══════════════════════════════════════════════════════════════════════════════
+1. CONFIGURAÇÃO DO SERVIDOR
+═══════════════════════════════════════════════════════════════════════════════
+
+O servidor permite gerenciar remotamente todas as instalações.
+
+1.1. REQUISITOS
+   ✓ Node.js 18+ instalado
+   ✓ PostgreSQL 14+ instalado e rodando
+   ✓ Conexão de rede estável
+   ✓ Porta 4000 liberada no firewall
+
+1.2. CONFIGURAÇÃO DO BANCO DE DADOS
+
+   a) Criar banco de dados:
+      ```sql
+      CREATE DATABASE stock_pro_central;
+      ```
+
+   b) Executar scripts SQL na ordem:
+      ```bash
+      cd server/sql
+      psql -U postgres -d stock_pro_central -f 001_init.sql
+      psql -U postgres -d stock_pro_central -f 002_remote_management.sql
+      ```
+
+1.3. CONFIGURAR VARIÁVEIS DE AMBIENTE
+
+   Criar arquivo server/.env:
+   ```env
+   PORT=4000
+   CORS_ORIGIN=*
+   DB_HOST=localhost
+   DB_PORT=5432
+   DB_NAME=stock_pro_central
+   DB_USER=postgres
+   DB_PASSWORD=sua_senha_aqui
+   UPDATE_SERVER_URL=http://seuservidor.com:4000/api/updates
+   ```
+
+1.4. INSTALAR DEPENDÊNCIAS E INICIAR
+
+   ```bash
+   cd server
+   npm install
+   npm start
+   ```
+
+   O servidor estará disponível em: http://localhost:4000
+
+1.5. TESTAR SERVIDOR
+
+   ```bash
+   curl http://localhost:4000/api/health
+   ```
+
+   Resposta esperada: {"ok":true,"database":"online"}
+
+═══════════════════════════════════════════════════════════════════════════════
+2. BUILD DO EXECUTÁVEL
+═══════════════════════════════════════════════════════════════════════════════
+
+2.1. PREPARAÇÃO
+
+   a) Instalar dependências:
+      ```bash
+      npm install
+      ```
+
+   b) Configurar URL do servidor no código:
+      Editar src/utils/remoteSync.js:
+      ```javascript
+      const API_BASE_URL = 'http://SEUSERVIDOR.COM:4000/api';
+      ```
+
+2.2. BUILD COMPLETO (TODOS OS MÓDULOS)
+
+   ```bash
+   npm run desktop:pack
+   ```
+
+   Localização: release/StockPRO-Setup-1.1.0-x64.exe
+
+2.3. BUILD OTIMIZADO (APENAS ALMOXARIFADO + CONFIGURAÇÕES)
+
+   ```bash
+   npm run build:almoxarifado
+   npm run desktop:pack:almoxarifado
+   ```
+
+   Localização: release/EstoquePRO-Almoxarifado-Setup-1.1.0-x64.exe
+
+2.4. BUILD PARA TESTE (SEM INSTALADOR)
+
+   ```bash
+   npm run desktop:dir
+   ```
+
+   Localização: release/win-unpacked/Stock PRO.exe
+
+═══════════════════════════════════════════════════════════════════════════════
+3. INSTALAÇÃO NOS CLIENTES
+═══════════════════════════════════════════════════════════════════════════════
+
+3.1. REQUISITOS DO CLIENTE
+
+   ✓ Windows 10/11 (64-bit)
+   ✓ 500 MB de espaço em disco
+   ✓ 4 GB de RAM (recomendado)
+   ✓ Conexão com internet para sincronização
+
+3.2. PROCESSO DE INSTALAÇÃO
+
+   a) Executar o instalador StockPRO-Setup-1.1.0-x64.exe
+
+   b) Escolher pasta de instalação (padrão: C:\Users\[Usuario]\AppData\Local\Stock PRO)
+
+   c) Aguardar instalação completa
+
+   d) Executar Stock PRO pela primeira vez
+
+3.3. PRIMEIRO ACESSO
+
+   a) O sistema geração automaticamente um Installation ID único
+
+   b) Preencher dados da empresa:
+      - Nome da Empresa
+      - Email de contato
+      - Telefone
+
+   c) O sistema se registra automaticamente no servidor central
+
+   d) Uma license key é gerada automaticamente
+
+3.4. VERIFICAR INSTALAÇÃO
+
+   No servidor, verifique:
+   ```bash
+   curl http://localhost:4000/api/installations
+   ```
+
+   Você verá a nova instalação listada.
+
+═══════════════════════════════════════════════════════════════════════════════
+4. GERENCIAMENTO REMOTO
+═══════════════════════════════════════════════════════════════════════════════
+
+4.1. LISTAR TODAS AS INSTALAÇÕES
+
+   ```bash
+   curl http://localhost:4000/api/installations
+   ```
+
+   Retorna:
+   - installation_id
+   - company_name
+   - last_sync_at
+   - app_version
+   - license_status
+   - Etc.
+
+4.2. VISUALIZAR DADOS DE UM CLIENTE
+
+   ```bash
+   curl http://localhost:4000/api/installations/STOCK-XXXX/data
+   ```
+
+   Retorna todos os dados sincronizados (produtos, movimentações, etc.)
+
+4.3. VISUALIZAR LOGS DE ATIVIDADE
+
+   ```bash
+   curl http://localhost:4000/api/installations/STOCK-XXXX/logs
+   ```
+
+   Mostra:
+   - Sincronizações realizadas
+   - Comandos executados
+   - Alterações de configuração
+   - Etc.
+
+4.4. ATUALIZAR CONFIGURAÇÕES REMOTAMENTE
+
+   ```bash
+   curl -X PUT http://localhost:4000/api/installations/STOCK-XXXX/settings \
+     -H "Content-Type: application/json" \
+     -d '{
+       "settings": {
+         "max_items": 5000,
+         "auto_sync": true,
+         "sync_interval": 300000
+       },
+       "adminUser": "Administrador"
+     }'
+   ```
+
+4.5. DESATIVAR UMA INSTALAÇÃO
+
+   ```bash
+   curl -X PUT http://localhost:4000/api/installations/STOCK-XXXX/deactivate \
+     -H "Content-Type: application/json" \
+     -d '{"adminUser": "Administrador"}'
+   ```
+
+═══════════════════════════════════════════════════════════════════════════════
+5. ATUALIZAÇÕES AUTOMÁTICAS
+═══════════════════════════════════════════════════════════════════════════════
+
+5.1. CRIAR NOVA VERSÃO
+
+   a) Fazer build da nova versão:
+      ```bash
+      npm run desktop:pack
+      ```
+
+   b) Hospedar o arquivo .exe em um servidor acessível
+
+   c) Calcular checksum SHA256:
+      ```bash
+      certutil -hashfile release/StockPRO-Setup-1.2.0-x64.exe SHA256
+      ```
+
+   d) Registrar atualização no servidor:
+      ```bash
+      curl -X POST http://localhost:4000/api/updates \
+        -H "Content-Type: application/json" \
+        -d '{
+          "version": "1.2.0",
+          "downloadUrl": "http://seuservidor.com/downloads/StockPRO-Setup-1.2.0-x64.exe",
+          "changelog": "- Nova funcionalidade X\n- Correção de bug Y",
+          "isCritical": false,
+          "fileSizeMb": 89.5,
+          "checksum": "SHA256_AQUI"
+        }'
+      ```
+
+5.2. VERIFICAÇÃO AUTOMÁTICA
+
+   O cliente verifica atualizações:
+   - Ao iniciar o aplicativo
+   - A cada 6 horas automaticamente
+
+5.3. PROCESSO DE ATUALIZAÇÃO
+
+   a) Cliente detecta atualização disponível
+   b) Mostra notificação ao usuário
+   c) Usuário escolhe baixar agora ou depois
+   d) Download é feito em background
+   e) Ao finalizar, pede para reiniciar
+   f) Instalação automática ao reiniciar
+
+5.4. FORÇAR ATUALIZAÇÃO CRÍTICA
+
+   Marcar como crítica:
+   ```json
+   {
+     "isCritical": true
+   }
+   ```
+
+   Atualizações críticas exigem reinício imediato.
+
+═══════════════════════════════════════════════════════════════════════════════
+6. MONITORAMENTO E LOGS
+═══════════════════════════════════════════════════════════════════════════════
+
+6.1. TIPOS DE LOGS REGISTRADOS
+
+   - INSTALLATION_REGISTERED: Nova instalação
+   - DATA_SYNC: Sincronização de dados
+   - SETTINGS_UPDATED: Configurações alteradas
+   - REMOTE_COMMAND_CREATED: Comando remoto enviado
+   - INSTALLATION_DEACTIVATED: Instalação desativada
+
+6.2. CONSULTAR LOGS RECENTES
+
+   ```bash
+   curl "http://localhost:4000/api/installations/STOCK-XXXX/logs?limit=50"
+   ```
+
+6.3. LIMPAR LOGS ANTIGOS
+
+   Executar no PostgreSQL:
+   ```sql
+   SELECT cleanup_old_logs();
+   ```
+
+   Remove logs com mais de 90 dias.
+
+6.4. ESTATÍSTICAS
+
+   Consultas úteis:
+
+   a) Total de instalações ativas:
+      ```sql
+      SELECT COUNT(*) FROM installations WHERE is_active = true;
+      ```
+
+   b) Instalações que não sincronizam há mais de 7 dias:
+      ```sql
+      SELECT installation_id, company_name, last_sync_at
+      FROM installations
+      WHERE last_sync_at < NOW() - INTERVAL '7 days';
+      ```
+
+   c) Licenças vencendo em 30 dias:
+      ```sql
+      SELECT installation_id, company_name, license_expires_at
+      FROM installations
+      WHERE license_expires_at BETWEEN NOW() AND NOW() + INTERVAL '30 days';
+      ```
+
+═══════════════════════════════════════════════════════════════════════════════
+7. COMANDOS REMOTOS
+═══════════════════════════════════════════════════════════════════════════════
+
+7.1. TIPOS DE COMANDOS DISPONÍVEIS
+
+   - CLEAR_CACHE: Limpar cache local
+   - UPDATE_SETTINGS: Atualizar configurações
+   - EXPORT_DATA: Exportar dados do cliente
+   - RELOAD_APP: Recarregar aplicação
+
+7.2. ENVIAR COMANDO PARA LIMPAR CACHE
+
+   ```bash
+   curl -X POST http://localhost:4000/api/commands \
+     -H "Content-Type: application/json" \
+     -d '{
+       "installationId": "STOCK-XXXX",
+       "commandType": "CLEAR_CACHE",
+       "adminUser": "Administrador"
+     }'
+   ```
+
+7.3. ATUALIZAR CONFIGURAÇÕES REMOTAMENTE
+
+   ```bash
+   curl -X POST http://localhost:4000/api/commands \
+     -H "Content-Type: application/json" \
+     -d '{
+       "installationId": "STOCK-XXXX",
+       "commandType": "UPDATE_SETTINGS",
+       "commandPayload": {
+         "settings": {
+           "theme": "dark",
+           "language": "pt-BR"
+         }
+       }
+     }'
+   ```
+
+7.4. EXPORTAR DADOS DE UM CLIENTE
+
+   ```bash
+   curl -X POST http://localhost:4000/api/commands \
+     -H "Content-Type: application/json" \
+     -d '{
+       "installationId": "STOCK-XXXX",
+       "commandType": "EXPORT_DATA"
+     }'
+   ```
+
+   O resultado ficará disponível nos logs do comando.
+
+7.5. VERIFICAR STATUS DE COMANDOS
+
+   ```bash
+   curl http://localhost:4000/api/commands/STOCK-XXXX?limit=20
+   ```
+
+   Status possíveis:
+   - pending: Aguardando execução
+   - sent: Enviado ao cliente
+   - executed: Executado com sucesso
+   - failed: Falhou na execução
+
+═══════════════════════════════════════════════════════════════════════════════
+8. TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+8.1. CLIENTE NÃO SINCRONIZA
+
+   Verificar:
+   ✓ Servidor está rodando?
+   ✓ Firewall permite conexão na porta 4000?
+   ✓ URL do servidor está correta no código?
+   ✓ Cliente tem conexão com internet?
+
+   Solução:
+   ```bash
+   # No cliente, abrir console (F12) e verificar erros
+   # Verificar em: Configurações > Status de Sincronização
+   ```
+
+8.2. ATUALIZAÇÃO NÃO É DETECTADA
+
+   Verificar:
+   ✓ Versão foi registrada no banco?
+   ✓ URL de download está acessível?
+   ✓ Checksum está correto?
+
+   Testar manualmente:
+   ```bash
+   curl http://localhost:4000/api/updates/check/1.1.0
+   ```
+
+8.3. COMANDOS NÃO SÃO EXECUTADOS
+
+   Verificar:
+   ✓ Cliente está sincronizando regularmente?
+   ✓ Comando foi criado corretamente?
+   ✓ Status do comando no banco
+
+   Forçar verificação:
+   - Reiniciar o aplicativo no cliente
+
+8.4. ERRO DE BANCO DE DADOS
+
+   ```bash
+   # Verificar conexão
+   psql -U postgres -d stock_pro_central -c "SELECT 1"
+
+   # Verificar tabelas
+   psql -U postgres -d stock_pro_central -c "\dt"
+
+   # Recriar tabelas
+   psql -U postgres -d stock_pro_central -f server/sql/002_remote_management.sql
+   ```
+
+8.5. BUILD FALHA
+
+   Solução:
+   ```bash
+   # Limpar cache
+   rm -rf node_modules dist release
+   
+   # Reinstalar dependências
+   npm install
+   
+   # Tentar build novamente
+   npm run desktop:pack
+   ```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📞 SUPORTE
+
+Para dúvidas ou problemas:
+1. Consultar logs do servidor: server/logs
+2. Consultar logs do cliente: Configurações > Logs
+3. Verificar documentação técnica em ANALISE_TECNICA.md
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔐 SEGURANÇA
+
+IMPORTANTE:
+- Nunca exponha o servidor diretamente à internet sem SSL/TLS
+- Use HTTPS em produção
+- Configure autenticação adequada
+- Mantenha backups regulares do banco de dados
+- Monitore logs de acesso
+- Valide licenças antes de permitir sincronização
+
+═══════════════════════════════════════════════════════════════════════════════

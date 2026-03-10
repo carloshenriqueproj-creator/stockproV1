@@ -1,0 +1,145 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                  INSTRUÇÕES - IMPORTAÇÃO DE PRODUTOS                 ║
+║                      Sistema EstoquePro v2.0                         ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+📋 FORMATO DO ARQUIVO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+▸ Formato: CSV (Comma-Separated Values)
+▸ Codificação: UTF-8 ou Windows-1252 (CP1252)
+▸ Separadores aceitos: ; (ponto e vírgula) ou , (vírgula)
+▸ Arquivo modelo: modelo_importacao_produtos.csv
+
+
+📊 COLUNAS OBRIGATÓRIAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. NOME *
+   ▸ Nome do produto
+   ▸ Aceita letras, números e caracteres especiais
+   ▸ Exemplo: Cimento CP-II 50kg
+
+2. CÓDIGO *
+   ▸ Código único de identificação
+   ▸ Não pode haver duplicação
+   ▸ Formato livre (recomendado: XXX-000)
+   ▸ Exemplo: CIM-001
+
+3. CATEGORIA *
+   ▸ Categoria/grupo do produto
+   ▸ Exemplos: Materiais de Construção, Hidráulica, Elétrica, EPI
+
+4. QUANTIDADE
+   ▸ Quantidade em estoque
+   ▸ Número inteiro ou decimal
+   ▸ Padrão: 0 (se não informado)
+   ▸ Exemplo: 120
+
+5. MINIMO
+   ▸ Estoque mínimo para alerta
+   ▸ Número inteiro ou decimal
+   ▸ Padrão: 0 (se não informado)
+   ▸ Exemplo: 30
+
+6. PRECO
+   ▸ Preço unitário do produto em R$
+   ▸ Use ponto (.) para decimais: 42.90
+   ▸ Ou vírgula (,) para decimais: 42,90
+   ▸ Padrão: 0 (se não informado)
+   ▸ Exemplo: 42.90
+
+7. DESCRICAO
+   ▸ Descrição detalhada (opcional)
+   ▸ Exemplo: Saco de cimento Portland composto 50kg
+
+8. UNIDADE
+   ▸ Unidade de medida
+   ▸ Valores aceitos: un, pc, kg, m, l, cx, m3, saco, par
+   ▸ Padrão: un (se não informado)
+   ▸ Exemplo: un
+
+
+📌 COLUNAS ALTERNATIVAS ACEITAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+O sistema reconhece nomes alternativos para facilitar a importação:
+
+▸ NOME → name, produto, item
+▸ CÓDIGO → code, sku
+▸ CATEGORIA → category, grupo, tipo, type
+▸ QUANTIDADE → qty, quantity, saldo
+▸ MÍNIMO → min, min_quantity, estoque minimo
+▸ PREÇO → price, valor, valor total
+▸ DESCRIÇÃO → description
+▸ UNIDADE → unit, uom
+
+
+✅ REGRAS DE VALIDAÇÃO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Nome, Código e Categoria são OBRIGATÓRIOS
+2. Código ÚNICO - não pode haver duplicação
+3. Números não podem ser negativos
+4. Sistema ignora linhas em branco
+5. Sistema valida cada linha individualmente
+6. Erros são reportados com número da linha
+
+
+💡 DICAS IMPORTANTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Use um código sistemático (ex: CIM-001, TUB-002, VAL-003)
+✓ Mantenha categorias consistentes (evite variações)
+✓ Preencha sempre a unidade de medida
+✓ Se exportou do Excel, salve como "CSV UTF-8"
+✓ Teste primeiro com poucos produtos
+✓ Mantenha backup antes de importações grandes
+
+
+📝 EXEMPLO DE LINHA VÁLIDA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+nome,codigo,categoria,quantidade,minimo,preco,descricao,unidade
+Cimento CP-II 50kg,CIM-001,Materiais de Construção,120,30,42.90,Saco de cimento Portland composto 50kg,un
+
+
+⚠️ ERROS COMUNS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ Código duplicado
+   Solução: Verifique se o código já existe no sistema
+
+❌ Nome ou Código em branco
+   Solução: Preencha todos os campos obrigatórios
+
+❌ Formato de número inválido
+   Solução: Use apenas números (ex: 42.90 ou 42,90)
+
+❌ Caracteres estranhos no arquivo
+   Solução: Salve o CSV em UTF-8 sem BOM
+
+
+🚀 COMO IMPORTAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Abra o arquivo modelo_importacao_produtos.csv
+2. Edite com seus produtos (mantenha a linha de cabeçalho)
+3. Salve o arquivo
+4. No sistema, vá em "Cadastro de Produtos"
+5. Clique no botão "Importação (CSV)"
+6. Selecione seu arquivo CSV
+7. Aguarde a confirmação de importação
+
+
+📞 SUPORTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Em caso de dúvidas ou problemas na importação:
+▸ Verifique se seguiu todas as instruções acima
+▸ Teste com o arquivo modelo fornecido
+▸ Verifique os erros reportados pelo sistema
+
+═══════════════════════════════════════════════════════════════════════
+
+                        EstoquePro v2.0 - 2026

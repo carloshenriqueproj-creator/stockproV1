@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock PRO - Seleção de Módulos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 3rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .brand-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pro-text {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            color: white;
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 2rem;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .intro h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .intro p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--module-color, #667eea);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .module-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .module-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .module-icon {
+            font-size: 3.5rem;
+            line-height: 1;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .module-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0;
+        }
+
+        .module-description {
+            color: #4a5568;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .module-features {
+            margin-bottom: 2rem;
+        }
+
+        .module-features h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .module-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .module-features li {
+            padding: 0.5rem 0;
+            color: #4a5568;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .feature-check {
+            color: #48bb78;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .btn-select-module {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-select-module:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-select-module:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 968px) {
+            .modules-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .intro h2 {
+                font-size: 2rem;
+            }
+
+            .intro p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .module-card {
+                padding: 1.5rem;
+            }
+
+            .module-icon {
+                font-size: 2.5rem;
+            }
+
+            .module-title {
+                font-size: 1.5rem;
+            }
+
+            .intro h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="brand">
+            <div class="logo">📦</div>
+            <h1 class="brand-title">
+                <span>Stock</span>
+                <span class="pro-text">PRO</span>
+            </h1>
+        </div>
+        <div class="user-info">
+            <span>Bem-vindo, <strong>Usuário</strong>!</span>
+            <button class="btn-logout" onclick="window.location.href='index.html'">🚪 Sair</button>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="intro">
+            <h2>Selecione o Módulo</h2>
+            <p>Escolha qual área do sistema você deseja acessar</p>
+        </div>
+
+        <div class="modules-grid">
+            <!-- Módulo Almoxarifado -->
+            <div class="module-card" style="--module-color: #667eea;" onclick="alert('Módulo Almoxarifado selecionado!\n\nPara a versão completa com React, instale o Node.js e execute:\nnpm install\nnpm run build')">
+                <div class="module-card-header">
+                    <div class="module-icon">📦</div>
+                    <h3 class="module-title">Almoxarifado</h3>
+                </div>
+                
+                <p class="module-description">Gestão de estoque, produtos, materiais e equipamentos</p>
+                
+                <div class="module-features">
+                    <h4>Funcionalidades:</h4>
+                    <ul>
+                        <li><span class="feature-check">✓</span> Controle de Estoque</li>
+                        <li><span class="feature-check">✓</span> Cadastro de Produtos</li>
+                        <li><span class="feature-check">✓</span> Movimentações</li>
+                        <li><span class="feature-check">✓</span> Ferramentas</li>
+                        <li><span class="feature-check">✓</span> Relatórios</li>
+                        <li><span class="feature-check">✓</span> Dashboard</li>
+                    </ul>
+                </div>
+                
+                <button class="btn-select-module">
+                    Acessar Almoxarifado
+                </button>
+            </div>
+
+            <!-- Módulo Gestor -->
+            <div class="module-card" style="--module-color: #764ba2;" onclick="alert('Módulo Gestor de Obra selecionado!\n\nPara a versão completa com React, instale o Node.js e execute:\nnpm install\nnpm run build')">
+                <div class="module-card-header">
+                    <div class="module-icon">🏗️</div>
+                    <h3 class="module-title">Gestor de Obra</h3>
+                </div>
+                
+                <p class="module-description">Gestão completa de obras, equipes e recursos</p>
+                
+                <div class="module-features">
+                    <h4>Funcionalidades:</h4>
+                    <ul>
+                        <li><span class="feature-check">✓</span> Contratos</li>
+                        <li><span class="feature-check">✓</span> Orçamento</li>
+                        <li><span class="feature-check">✓</span> Gestão de Equipe</li>
+                        <li><span class="feature-check">✓</span> Gestão de Recursos</li>
+                        <li><span class="feature-check">✓</span> Medição</li>
+                        <li><span class="feature-check">✓</span> Cronograma</li>
+                    </ul>
+                </div>
+                
+                <button class="btn-select-module">
+                    Acessar Gestor de Obra
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Stock PRO © 2026 - Sistema de Controle de Estoque e Gestão de Obras</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,112 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║              MODELOS DE IMPORTAÇÃO - ESTOQUEPRO v2.0                 ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+📁 ARQUIVOS DISPONÍVEIS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. 📄 modelo_importacao_produtos.csv
+   ▸ Modelo COMPLETO com 40 produtos de exemplo
+   ▸ Separador: vírgula (,)
+   ▸ Ideal para: Aprender o formato e visualizar exemplos práticos
+   ▸ Categorias incluídas: Materiais de Construção, Hidráulica, 
+     Elétrica, EPI, Ferramentas, Tintas, Acabamento, etc.
+
+2. 📄 modelo_importacao_produtos_excel.csv
+   ▸ Modelo COMPLETO com 40 produtos
+   ▸ Separador: ponto e vírgula (;)
+   ▸ Valores decimais: vírgula (42,90)
+   ▸ Ideal para: Quem usa Excel (abrir, editar e salvar diretamente)
+   ▸ Abre corretamente no Microsoft Excel
+
+3. 📄 modelo_vazio.csv
+   ▸ Modelo BÁSICO com 3 produtos de exemplo
+   ▸ Separador: vírgula (,)
+   ▸ Ideal para: Começar do zero, apagar e adicionar seus produtos
+   ▸ Estrutura mínima para referência
+
+4. 📄 INSTRUCOES_IMPORTACAO.txt
+   ▸ Manual completo de importação
+   ▸ Regras, validações e dicas
+   ▸ Exemplos de uso
+   ▸ Solução de problemas comuns
+
+
+🎯 QUAL MODELO USAR?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ Se você vai usar EXCEL:                                             │
+│ → Use: modelo_importacao_produtos_excel.csv                         │
+│ → Abra no Excel, edite, salve como CSV                              │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ Se você vai usar BLOCO DE NOTAS ou EDITOR DE TEXTO:                 │
+│ → Use: modelo_importacao_produtos.csv                               │
+│ → Edite manualmente com cuidado                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ Se você quer COMEÇAR DO ZERO:                                       │
+│ → Use: modelo_vazio.csv                                             │
+│ → Apague os exemplos e adicione seus produtos                       │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ Se você quer VER EXEMPLOS:                                          │
+│ → Abra qualquer modelo completo para ver a estrutura                │
+│ → Use como referência para criar seu próprio arquivo                │
+└─────────────────────────────────────────────────────────────────────┘
+
+
+📋 ESTRUTURA DAS COLUNAS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌──────────────┬──────────────┬─────────────┬──────────────────────────┐
+│ Coluna       │ Obrigatória  │ Tipo        │ Exemplo                  │
+├──────────────┼──────────────┼─────────────┼──────────────────────────┤
+│ nome         │ SIM ✓        │ Texto       │ Cimento CP-II 50kg       │
+│ codigo       │ SIM ✓        │ Texto       │ CIM-001                  │
+│ categoria    │ SIM ✓        │ Texto       │ Materiais de Construção  │
+│ quantidade   │ Não          │ Número      │ 120                      │
+│ minimo       │ Não          │ Número      │ 30                       │
+│ preco        │ Não          │ Decimal     │ 42.90 ou 42,90           │
+│ descricao    │ Não          │ Texto       │ Cimento Portland 50kg    │
+│ unidade      │ Não          │ Texto       │ un, kg, m, l, cx, etc    │
+└──────────────┴──────────────┴─────────────┴──────────────────────────┘
+
+
+💡 DICAS RÁPIDAS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Mantenha sempre a primeira linha (cabeçalho)
+✓ Não deixe linhas vazias entre os produtos
+✓ Códigos não podem ser duplicados
+✓ Use categorias consistentes (evite variações)
+✓ Teste com poucos produtos primeiro
+✓ Faça backup antes de importações grandes
+
+
+⚡ PROCESSO DE IMPORTAÇÃO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Escolha o modelo apropriado
+2. Edite com seus dados
+3. Salve o arquivo (mantenha formato CSV)
+4. No sistema: Menu "Cadastro de Produtos"
+5. Clique: "Importação (CSV)"
+6. Selecione seu arquivo
+7. Aguarde a confirmação
+
+
+🔍 LEIA TAMBÉM:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+▸ INSTRUCOES_IMPORTACAO.txt - Manual completo com todos os detalhes
+
+
+════════════════════════════════════════════════════════════════════════
+
+                        EstoquePro v2.0 - 2026
+                    Sistema de Gestão de Estoque

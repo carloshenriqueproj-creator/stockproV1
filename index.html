@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock PRO - Sistema de Controle de Estoque</title>
+    <meta name="description" content="Sistema completo de controle de estoque para almoxarifado" />
+    <meta name="theme-color" content="#667eea" />
+    <meta property="og:title" content="Stock PRO" />
+    <meta property="og:description" content="Um sistema completo para gerenciar o estoque do seu almoxarifado, com controle de entradas, saídas, produtos e alertas de estoque baixo." />
+    <meta property="og:type" content="website" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      html, body, #root {
+        width: 100%;
+        height: 100%;
+      }
+      
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+          'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      /* Loading fallback */
+      #loading-fallback {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-size: 18px;
+        z-index: 9999;
+      }
+      
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255,255,255,0.3);
+        border-top: 4px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      #root {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background: #f7fafc;
+        font-size: 18px;
+        color: #667eea;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>Você precisa habilitar JavaScript para executar este aplicativo.</noscript>
+    
+    <!-- Loading fallback -->
+    <div id="loading-fallback">
+      <div class="spinner"></div>
+      <div>Carregando EstoquePro...</div>
+      <div style="font-size: 14px; margin-top: 10px; opacity: 0.8;">
+        Se demorar muito, <a href="/limpar-cache.html" style="color: #fff; text-decoration: underline;">clique aqui</a> para limpar o cache
+      </div>
+    </div>
+    
+    <div id="root"></div>
+    
+    <!-- Error handler -->
+    <script>
+      // Remove loading fallback when app loads
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const fallback = document.getElementById('loading-fallback');
+          if (fallback && document.getElementById('root').hasChildNodes()) {
+            fallback.style.display = 'none';
+          }
+        }, 1000);
+      });
+      
+      // Global error handler
+      window.addEventListener('error', function(e) {
+        console.error('Global error:', e.error);
+        const fallback = document.getElementById('loading-fallback');
+        if (fallback) {
+          fallback.innerHTML = `
+            <div style="max-width: 600px; padding: 20px; text-align: center;">
+              <h2 style="margin-bottom: 20px;">⚠️ Erro ao Carregar</h2>
+              <p style="margin-bottom: 20px;">${e.message || 'Ocorreu um erro ao carregar o aplicativo'}</p>
+              <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <button onclick="location.reload()" style="padding: 10px 20px; background: #fff; color: #667eea; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+                  Recarregar
+                </button>
+                <button onclick="location.href='/limpar-cache.html'" style="padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid #fff; border-radius: 5px; cursor: pointer; font-size: 16px;">
+                  Limpar Cache
+                </button>
+              </div>
+              <details style="margin-top: 20px; text-align: left; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px;">
+                <summary style="cursor: pointer;">Detalhes do erro</summary>
+                <pre style="margin-top: 10px; white-space: pre-wrap; word-wrap: break-word; font-size: 12px;">${e.error?.stack || e.message}</pre>
+              </details>
+            </div>
+          `;
+        }
+      });
+      
+      // Unhandled promise rejections
+      window.addEventListener('unhandledrejection', function(e) {
+        console.error('Unhandled promise rejection:', e.reason);
+      });
+    </script>
+    
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

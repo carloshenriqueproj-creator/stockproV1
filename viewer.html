@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstoquePro - Visualizador Offline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .card h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .file-list {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        
+        .file-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        
+        .file-item:last-child {
+            border-bottom: none;
+        }
+        
+        .file-name {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .file-size {
+            color: #999;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .info-item {
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+        }
+        
+        .info-item strong {
+            display: block;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .info-item p {
+            color: #666;
+            font-size: 13px;
+            margin: 0;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #c41d7f;
+        }
+        
+        .alert {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .alert h3 {
+            margin-bottom: 8px;
+        }
+        
+        footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 EstoquePro</h1>
+            <p class="subtitle">Sistema de Controle de Estoque - Visualizador Offline</p>
+        </header>
+        
+        <div class="alert">
+            <h3>⚠️ Informação Importante</h3>
+            <p>Este é um visualizador offline do código copiado do site. Funcionalidades que dependem de API backend não funcionarão sem conexão com o servidor original.</p>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <h2>📋 Sobre o Site</h2>
+                <p><strong>Nome:</strong> EstoquePro</p>
+                <p><strong>URL Original:</strong> https://acoustic-estoque-pro-app.base44.app</p>
+                <p><strong>Tipo:</strong> Aplicação React (SPA)</p>
+                <p><strong>Plataforma:</strong> Base44</p>
+                <p><strong>Descrição:</strong> Um sistema completo para gerenciar o estoque do seu almoxarifado, com controle de entradas, saídas, produtos e alertas de estoque baixo.</p>
+            </div>
+            
+            <div class="card">
+                <h2>📁 Arquivos Copiados</h2>
+                <div class="file-list">
+                    <div class="file-item">
+                        <span class="file-name">index.html</span>
+                        <span class="file-size">2.43 KB</span>
+                    </div>
+                    <div class="file-item">
+                        <span class="file-name">assets/app.js</span>
+                        <span class="file-size">962.86 KB</span>
+                    </div>
+                    <div class="file-item">
+                        <span class="file-name">assets/app.css</span>
+                        <span class="file-size">67.78 KB</span>
+                    </div>
+                    <div class="file-item">
+                        <span class="file-name">manifest.json</span>
+                        <span class="file-size">0.73 KB</span>
+                    </div>
+                </div>
+                <p style="margin-top: 10px; color: #999; font-size: 12px;">
+                    <strong>Total:</strong> ~1.03 MB
+                </p>
+            </div>
+            
+            <div class="card">
+                <h2>🚀 Páginas Disponíveis</h2>
+                <ul style="margin-left: 20px; color: #666; font-size: 14px;">
+                    <li>Dashboard</li>
+                    <li>Obras</li>
+                    <li>Cadastro de Itens (Products)</li>
+                    <li>Lista de Estoque (Stock)</li>
+                    <li>Movimentações (Movements)</li>
+                    <li>Relatórios (Reports)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="info-grid">
+            <div class="info-item">
+                <strong>🛠 Tecnologias</strong>
+                <p>React, JavaScript ES6+, CSS3, Base44</p>
+            </div>
+            <div class="info-item">
+                <strong>💾 Backend</strong>
+                <p>Supabase (Storage e Banco de Dados)</p>
+            </div>
+            <div class="info-item">
+                <strong>🔒 Código</strong>
+                <p>Minificado para produção</p>
+            </div>
+            <div class="info-item">
+                <strong>📱 Responsivo</strong>
+                <p>Otimizado para web e mobile</p>
+            </div>
+        </div>
+        
+        <div class="card" style="margin-top: 20px;">
+            <h2>🔧 Como Usar Localmente</h2>
+            <p>Para servir a aplicação em um servidor local:</p>
+            <pre style="background: #f4f4f4; padding: 15px; border-radius: 4px; margin-top: 10px; overflow-x: auto;"><code>
+# Com Python 3
+python -m http.server 8000
+
+# Com Node.js
+npx http-server
+
+# Depois acesse: http://localhost:8000
+            </code></pre>
+        </div>
+        
+        <footer>
+            <p>Código copiado em Fevereiro 14, 2026</p>
+            <p>Para mais informações: <a href="https://app.base44.com" target="_blank">Base44 Platform</a></p>
+        </footer>
+    </div>
+</body>
+</html>

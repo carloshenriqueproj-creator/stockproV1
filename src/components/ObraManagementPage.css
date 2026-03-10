@@ -1,0 +1,91 @@
+.obra-management-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.obra-management-header.page-header {
+  margin-bottom: 0;
+  align-items: flex-start;
+}
+
+.obra-management-header-actions.products-controls {
+  margin-bottom: 0;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.obra-management-header-actions .search-box {
+  min-width: 260px;
+  max-width: 420px;
+}
+
+.obra-management-form.form-container {
+  margin-bottom: 0;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.obra-management-form input,
+.obra-management-form select {
+  width: 100%;
+  min-height: 38px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--text-dark);
+}
+
+.obra-management-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.obra-management-list.products-table-container {
+  overflow: auto;
+}
+
+.obra-management-table.products-table td.actions {
+  white-space: nowrap;
+}
+
+.obra-management-table.products-table td:nth-child(6) {
+  white-space: nowrap;
+}
+
+.obra-management-empty.empty-state {
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 1100px) {
+  .obra-management-form.form-container {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .obra-management-header.page-header {
+    align-items: stretch;
+  }
+
+  .obra-management-header-actions.products-controls {
+    justify-content: flex-start;
+  }
+
+  .obra-management-header-actions .search-box {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .obra-management-form.form-container {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+}

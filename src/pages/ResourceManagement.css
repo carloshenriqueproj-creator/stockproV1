@@ -1,0 +1,137 @@
+.resource-contract-page {
+  display: grid;
+  gap: 14px;
+}
+
+.resource-contract-form {
+  margin-bottom: 0;
+}
+
+.resource-contract-form h3 {
+  margin: 0 0 12px;
+}
+
+.resource-contract-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.resource-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resource-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.resource-field input,
+.resource-field select {
+  min-height: 40px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 14px;
+  background: var(--white);
+}
+
+.resource-field-full {
+  grid-column: 1 / -1;
+}
+
+.resource-contract-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.resource-kpi-grid {
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+}
+
+.resource-dashboard-panels {
+  margin-top: 0;
+}
+
+.resource-dashboard-insights {
+  margin-top: 0;
+}
+
+.resource-contract-table-wrap {
+  overflow: auto;
+}
+
+.resource-contract-table {
+  min-width: 1200px;
+}
+
+.resource-daily-usage {
+  padding: 12px;
+}
+
+.resource-daily-usage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.resource-daily-usage-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.resource-daily-usage-header input {
+  min-height: 38px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.resource-daily-usage-table-wrap {
+  overflow: auto;
+}
+
+.resource-daily-usage-table {
+  min-width: 1050px;
+}
+
+.resource-daily-usage-table td input {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 13px;
+  background: var(--white);
+}
+
+@media (max-width: 1100px) {
+  .resource-contract-grid {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+
+  .resource-kpi-grid {
+    grid-template-columns: repeat(2, minmax(130px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .resource-contract-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-daily-usage-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

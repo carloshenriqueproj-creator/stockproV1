@@ -1,0 +1,83 @@
+.admin-works-page h1 {
+  margin-bottom: 6px;
+}
+
+.admin-works-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.admin-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.admin-card h2 {
+  margin-top: 0;
+}
+
+.admin-form {
+  display: grid;
+  gap: 14px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.works-list {
+  display: grid;
+  gap: 10px;
+}
+
+.work-item {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.work-main {
+  flex: 1;
+}
+
+.work-item p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.work-status {
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.work-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 968px) {
+  .admin-works-grid {
+    grid-template-columns: 1fr;
+  }
+}

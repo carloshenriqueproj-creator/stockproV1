@@ -1,0 +1,134 @@
+/* Header.css */
+.header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.header-content {
+  color: var(--white);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  gap: 10px;
+}
+
+.brand-mid-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  box-shadow: 0 8px 14px -10px rgba(0, 0, 0, 0.6);
+}
+
+.brand-text {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.brand-text.stock,
+.brand-text.pro {
+  color: #f7faff;
+}
+
+.header-btn {
+  color: var(--white);
+}
+
+.header-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.user-menu {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.user-name {
+  color: var(--white);
+}
+
+.obra-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.obra-selector label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  opacity: 0.95;
+}
+
+.obra-selector select {
+  min-width: 220px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.obra-selector select option {
+  color: var(--text-dark);
+}
+
+.status-badge {
+  cursor: pointer;
+  user-select: none;
+}
+
+.status-badge.offline {
+  background: rgba(239, 68, 68, 0.18);
+  color: #ffe4e6;
+}
+
+.status-badge.offline .status-dot {
+  background: #fecdd3;
+}
+
+.status-badge.online {
+  background: rgba(16, 185, 129, 0.2);
+  color: #dcfce7;
+}
+
+.status-badge.online .status-dot {
+  background: #86efac;
+}
+
+.header-right {
+  gap: 10px;
+}
+
+.header-action-btn {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.header-action-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.header-action-btn.danger {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.header-action-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
